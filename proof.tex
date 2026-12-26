@@ -1,0 +1,342 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Standing waves on a resonant liquid drop},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}FLUID MECHANICS \quad / \quad FREE SURFACES}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\grad}{\nabla_{\!S}}
+\newcommand{\Del}{\Delta_{\!S}}
+\newcommand{\PR}{\mathcal P}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\G}{\mathcal G}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\m}{\mathfrak m}
+{\sffamily\color{green}RESEARCH NOTE \quad / \quad CAPILLARY WAVES}\par
+{\Huge\bfseries\color{ink}Standing waves on a resonant liquid drop\par}
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{Can a nearly pure quadrupole oscillate forever?}
+Consider an isolated irrotational drop with unit density and surface tension, zero gravity and volume $4\pi/3$. Write the free surface as a radial graph of radius $R(\tau,\xi)$, with $\xi=(X,Y,Z)\in\Sph$, and let
+\[
+ h=\frac{R^3-1}{3},\qquad \tau=\omega t,\qquad
+ E_2=X^2-Y^2,\quad E_4=(7Z^2-1)(X^2-Y^2).
+\]
+The phase period is $2\pi$. Require $h$ to be even in time, invariant under each coordinate reflection, and invariant under rotating the direction by $\pi/2$ about the $Z$ axis together with shifting $\tau$ by $\pi$. The precise fluid equations are in Section 1.
+
+\textbf{Question.} Is there a sequence of exact smooth solutions with these symmetries, $\varepsilon\downarrow0$, $\omega\to\sqrt 8$, and for some fixed $|r|<1/100$,
+\[
+ \boxed{\displaystyle
+ \frac{h}{\varepsilon}\longrightarrow
+ E_2\cos\tau+r E_4\cos(3\tau)\quad\text{in }C^\infty(\Sph\times\mathbb T)?}
+\]
+Here $C^\infty$ convergence means uniform convergence in every fixed derivative order. A sequence is enough. We impose no analyticity in amplitude or frequency.
+
+\subt{What we can prove}
+The two degrees have exactly commensurate linear frequencies. In this symmetry class the ratio $r$ cannot vanish. Dropping the smallness restriction on $r$, we obtain three candidates. Only $r=0.003468125480\ldots$ can answer the question. Each candidate gives an exact branch in every angular truncation from degree 8 through 256 using the full interior kinetic energy. We obtain approximate solutions of the untruncated problem with the pressure condition satisfied through order 64. None of these results establishes an exact periodic drop.
+\page{1 \quad Fluid equations and symmetry}
+Write $\mathcal D_\tau=\{\rho\xi:0\le\rho<R(\tau,\xi)\}$ and let $n$ denote its outer unit normal. Use physical velocity $\omega\nabla U$ with a real velocity potential $U$. The incompressible, inviscid, irrotational equations with a material boundary and surface tension read
+\[
+ \begin{aligned}
+ \Delta U&=0 &&\text{in }\mathcal D_\tau,\\
+ \partial_n U&= R_\tau\,\xi\cdot n &&\text{on }\partial\mathcal D_\tau,\\
+ \omega^2\big(U_\tau+\tfrac12|\nabla U|^2\big)+\HH(R)&=b(\tau)
+             &&\text{on }\partial\mathcal D_\tau.
+ \end{aligned}                                                         \tag{1}
+\]
+The last equation uses the phase derivative at fixed spatial point, evaluated at the boundary. The curvature $\HH$ is the sum of principal curvatures, positive two at the unit sphere. A spatially uniform exterior pressure is absorbed in $b$. The potential is determined up to a function of phase and can be chosen periodic by fixing its mean. All surface symbols below are pulled back to $\xi$.
+
+Use $\av{\cdot}$ for integration over $\Sph$ divided by $4\pi$ and an overbar for phase average. Then volume conservation gives $\av h=0$. The Neumann condition can also be written
+\[
+ \partial_n U\,\dd\Sigma=h_\tau\,\dd\Omega ,
+\]
+where $\dd\Sigma$ is true boundary area and $\dd\Omega$ is area on the unit sphere.
+
+\subt{Symmetries}
+Let $\PR$ subtract the spherical average at each phase. Let $\G(h,d)$ be minus $\PR$ applied to the last left side of (1) after solving the first two equations, where $d=\omega^2-8$. We seek $\G=0$. Orthogonal spatial transformations and phase shifts commute with this map. Under time reversal $h(\tau)\mapsto h(-\tau)$ the corresponding potential changes sign in addition to reversing time. Hence $\G$ preserves the full stated symmetry class. It is enough to test its components within that class.
+
+The three coordinate reflections fix the center of mass. Evenness makes the velocity vanish at $\tau=0$. The proposed motion is a standing oscillation. At leading order the two horizontal axes have different lengths with the sign of that difference reversed half a period later.
+\page{2 \quad A reduced action with no approximation}
+For each phase take
+\[
+ K=\frac1{8\pi}\int_{\mathcal D_\tau}|\nabla U|^2\dd V,\qquad
+ V=\av{R^2\sqrt{1+|\grad R|^2/R^2}},
+ \qquad \mathcal S(h,d)=\overline{(8+d)K-V}.
+\]
+The gradient of this action against the normalized space and time measure, for variations of zero spatial mean, is $\G(h,d)$. To see this, write $K$ as the stationary value in $U$ of
+\[
+ \av{h_\tau U(R\xi)}
+       -\frac1{8\pi}\int_{\mathcal D_\tau}|\nabla U|^2\dd V .
+\]
+Its Euler equation is the Neumann problem, and Green's identity gives the value. For a variation $z$ in $h$, $\delta R=z/R^2$. Vary the domain at fixed spatial test potential. The variation in the first term gives
+\[
+ \overline{\av{z_\tau U(R\xi)+h_\tau U_\rho(R\xi) z/R^2}}
+     =-\overline{\av{z\,U_\tau(R\xi)}} .
+\]
+The two radial derivative terms cancel after phase integration by parts. Variation of the second term contributes $-\overline{\av{z|\nabla U|^2/2}}$. Variation of area gives $\overline{\av{z\HH}}$. This proves the gradient identity. The use of a fixed extension in the variation is valid by stationarity, or by pulling everything back to the unit ball and cancelling the test-function derivative there.
+
+\subt{Regularity used below}
+We only use Taylor expansions between fixed smoothness levels. For each integer $k$, $\G$ is smooth near zero as a map into $C^k$ if the input has sufficiently many bounded continuous derivatives. For clarity, identify the ball with $\mathcal D_\tau$ by radius $\rho\mapsto\rho[1+\chi(\rho)(R-1)]$, where $\chi$ is smooth, zero near zero and one near one. In the weak Neumann problem on the ball the coefficient matrix is then a smooth function of $R,\grad R$ and the fixed cutoff. The boundary functional is integration against $h_\tau$. We detail the local inversion on the next page.
+\page{3 \quad Linearization and resonant modes}
+Fix the mean on the reference ball. For integers $s\ge2$, the Neumann operator at the identity maps $H^s$ modulo constants isomorphically to compatible volume and boundary data in $H^{s-2}$ and $H^{s-3/2}$, by classical elliptic regularity on a smooth ball. For the perturbed divergence operator and its conormal derivative the same integral compatibility holds by the divergence theorem. Smooth small coefficient changes give small changes in this operator norm, using the product and trace estimates with coefficients in $C^s$. A Neumann series gives smooth dependence of its inverse, also after any fixed number of phase derivatives by taking sufficiently many input derivatives. Traces, coordinate changes at the boundary and Sobolev embedding give the assertion of Section 2. In fact for fixed finite angular input the dependence of the spatial Neumann solver on the shape parameters is analytic by the same argument.
+
+\subt{The unperturbed pressure}
+Use real angular harmonics $P_{\ell m}$ proportional to
+\[
+ (1-Z^2)^{m/2}\frac{\dd^m}{\dd Z^m}P_\ell(Z)\cos(m\varphi)
+\]
+with Legendre polynomial $P_\ell$ and azimuth $\varphi$. Reflections select even $\ell,m$ with $0\le m\le\ell$. We omit degree zero. Phase factors are $\cos(k\tau)$ with $k\ge0$ and $k+m/2$ even. The last restriction follows from the combined rotation and phase shift.
+
+For a shape $P_{\ell m}\cos(k\tau)$, the linear Neumann potential is $\rho^\ell P_{\ell m}\partial_\tau\cos(k\tau)/\ell$, and the linearized curvature is $-(\Del+2)h$. The multiplier of $\LL=D_h\G(0,0)$ is therefore
+\[
+ \frac{8k^2-\ell(\ell-1)(\ell+2)}{\ell}.                              \tag{2}
+\]
+Two zero multipliers in our class occur for
+\[
+ e=E_2\cos\tau,\qquad f=E_4\cos(3\tau).
+\]
+These exhaust degrees two and four. Write $\UU=\ker\LL$ within our smooth class and let $\Pi$ be its orthogonal spectral projection. We will not require a classification of any high-degree zeros of (2).
+\page{4 \quad Why two tests suffice for a necessary condition}
+Let $\mathcal B$ be the symmetric bilinear term of $\G(h,0)$ at zero. For any $W\in\UU$,
+\[
+ \overline{\av{e\mathcal B(W,W)}}=
+ \overline{\av{f\mathcal B(W,W)}}=0.                                  \tag{3}
+\]
+Indeed such products have temporal frequencies that are sums or absolute differences of resonant frequencies. This follows from phase translation invariance or directly from the Neumann equations. The two low resonances at 1 and 3 do not generate either frequency quadratically. Degree six gives no resonance. The frequency
+\[
+ \nu(\ell)=\sqrt{\ell(\ell-1)(\ell+2)/8}
+\]
+already exceeds eight at degree eight, and $\nu(\ell+2)-\nu(\ell)>3$ thereafter. For example $\nu'(8)>3/2$ and $\nu''(\ell)>0$ for $\ell\ge8$, by differentiation. Thus any two different high resonant degrees are also too far apart. A high frequency paired with itself has only zero and twice that frequency. Approximation by partial sums proves (3) for smooth $W$.
+
+\subt{Controlling all other modes}
+Suppose $h/\varepsilon\to H=e+rf$ smoothly, and $d\to0$, along a sequence of exact solutions. Set $W=\Pi h$ and $N=h-W$. Both are $O(\varepsilon)$ in every fixed Sobolev norm. The same holds in each fixed $C^k$ norm by embedding. We write
+\[
+ \G(h,d)=\LL h+d\mathcal D h+\mathcal B(h,h)+\mathcal C(h,h,h)
+               +O(h^4)+O(|d| h^2),                                   \tag{4}
+\]
+where $\mathcal D$ has multiplier $k^2/\ell$, and the remainder notation bounds the corresponding powers of the input norm in a sufficiently high smoothness level. The $d$ dependence is affine. The cubic map $\mathcal C$ is symmetric trilinear.
+
+Every nonzero multiplier in (2) has absolute value at least $1/\ell$, so
+\[
+ \|N\|_{H^s}\le C_s\|\LL h\|_{H^{s+1}}=O(\varepsilon^2+|d|\varepsilon)
+\]
+for each fixed $s$. This estimate is applied at the unperturbed frequency only. It gives no inverse bound of this form for all nearby frequencies.
+\page{5 \quad The necessary bifurcation equations}
+Use $(u,v)=\overline{\av{uv}}$. Testing (4) against $e$, the coefficient of $d$ from the linear terms equals $\varepsilon[(e,\mathcal D e)+o(1)]$ with $(e,\mathcal D e)>0$. By (3), the remaining terms are
+$O(\varepsilon^3+|d|\varepsilon^2)$. Thus $d=O(\varepsilon^2)$ and $N=O(\varepsilon^2)$ at each fixed smoothness level. Projecting (4) off the kernel now gives
+\[
+ N/\varepsilon^2\ \longrightarrow\
+ Z(H)=-\LL_\perp^{-1}(I-\Pi)\mathcal B(H,H).                          \tag{5}
+\]
+Here $\LL_\perp^{-1}$ divides each nonzero coefficient by its multiplier, with the loss of one derivative already controlled above.
+
+Testing again against $e,f$, using (3) and dividing by $\varepsilon^3$ gives the limit equations
+\[
+ 0=(g,\ d_2\mathcal D H+2\mathcal B(H,Z(H))+\mathcal C(H,H,H)),
+          \qquad g=e,f,                                                \tag{6}
+\]
+where $d_2$ is any limit of $d/\varepsilon^2$. The first equation determines it uniquely, hence $d/\varepsilon^2$ actually converges. No rate for $W/\varepsilon\to H$ is needed.
+
+\subt{Action form of the test}
+Let $\mathcal S_j$ denote the term of degree $j$ in the action at $d=0$. Temporarily write $H=Ae+Bf$. Define a homogeneous quartic
+\[
+ \mathcal F(A,B)=\mathcal S_4(H)+
+             \tfrac12(\mathcal B(H,H),Z(H)).
+\]
+By the gradient identity in Section 2 and symmetry of $\LL_\perp^{-1}$, the last two terms of (6) are the derivatives of this quartic at $(1,r)$. For example differentiating its second term in direction $g$ gives $2(\mathcal B(H,g),Z(H))=2(g,\mathcal B(H,Z(H)))$, since the third derivative of the action is symmetric. We obtain
+\[
+ \partial_A\mathcal F(1,r)+\m_2 d_2=0,\qquad
+ \partial_B\mathcal F(1,r)+\m_4 r d_2=0.                               \tag{7}
+\]
+Direct spherical integration gives $\av{E_2^2}=4/15$ and $\av{E_4^2}=16/45$. The weights are $\m_2=(e,\mathcal D e)=1/15$ and $\m_4=(f,\mathcal D f)=2/5$.
+\page{6 \quad Computing the shape dependence of kinetic energy}
+We give the finite coefficient rules used in the first calculation. In solid harmonic tests $\rho^{\ell_i}P_i(\xi)$ with nonzero degrees, the matrix of the volume Dirichlet form and the boundary work vector are
+\[
+ \begin{aligned}
+ M_{ij}&=\ell_i\ell_jP_iP_j+\grad P_i\cdot\grad P_j,\\
+ K_{ij}(h)&=\left\langle
+       M_{ij}\frac{R^{\ell_i+\ell_j+1}}{\ell_i+\ell_j+1}\right\rangle,\\
+ W_i(h)&=\av{h_\tau P_i R^{\ell_i}} .
+ \end{aligned}
+\]
+The first matrix expression follows by radial integration. The zero-order matrix $K_0$ is diagonal, $(K_0)_{ii}=\ell_i\av{P_i^2}$. Subscripts on the matrix refer to shape order. Write $W=W_0+W_1+W_2+\dots$ counting powers in addition to the explicit $h_\tau$. The expansion
+\[
+ R^n=1+nh+\tfrac12 n(n-3)h^2+O(h^3)
+\]
+provides all entries needed here. With $u=K_0^{-1}W_0$ and $b_1=W_1-K_1u$, the degree three and four terms of kinetic energy are
+\[
+ K^{[3]}=W_1^{\top}u-\tfrac12 u^{\top}K_1u,\qquad
+ K^{[4]}=W_2^{\top}u-\tfrac12 u^{\top}K_2u
+              +\tfrac12 b_1^{\top}K_0^{-1}b_1 .
+\]
+
+\subt{Why these finite formulas are exact for the Taylor coefficients}
+For a finite leading shape the linear Neumann solution is a finite solid harmonic sum. Its quadratic correction is one too. Indeed the exact normal flux density on the unit sphere from a solid harmonic $\rho^\ell P$ is
+\[
+ \ell R^{\ell+1}P-R^\ell\grad R\cdot\grad P.
+\]
+Cancel the quadratic flux error by dividing its nonconstant harmonics by their degrees, with opposite sign. The mean error vanishes by the divergence theorem. Section 3 gives a potential error of cubic order. The stationary-value functional of Section 2 is quadratic in potential, so the energy error is of sixth order. Its first two potential coefficients satisfy the matrix equations by testing with the solid harmonics. Expanding the stationary value with those coefficients gives the formulas above.
+\page{7 \quad Surface energy and relaxation of other modes}
+Since $\grad R=R^{-2}\grad h$, the area per solid angle is
+\[
+ R^2\sqrt{1+R^{-6}|\grad h|^2}.
+\]
+By ordinary Taylor expansion its averaged terms of degrees three and four are
+\[
+ V^{[3]}=\av{\tfrac43 h^3-2h|\grad h|^2},\qquad
+ V^{[4]}=\av{-\tfrac73 h^4+7h^2|\grad h|^2-\tfrac18|\grad h|^4}.
+\]
+Thus $\mathcal S_j=\overline{8K^{[j]}-V^{[j]}}$. In using Section 6 the first correction $b_1$ for input $H$ has angular degrees at most eight and azimuthal numbers zero and four. This follows from products of the two input harmonics and their gradient contractions, since
+\[
+ 2\grad P\cdot\grad Q=\Del(PQ)-P\Del Q-Q\Del P .
+\]
+The same angular restriction holds for $\mathcal B(H,H)$, and its temporal frequencies are $0,2,4,6$. No contributing mode is resonant.
+
+\subt{A sum over 28 tests}
+Take every product $g=P_{\ell m}\cos(k\tau)$ with
+\[
+ \ell=2,4,6,8,\quad m\in\{0,4\},\quad m\le\ell,\quad k=0,2,4,6.
+\]
+Their normalization may be chosen freely. For each define
+\[
+ b_g=\left.\frac{\dd}{\dd s}\mathcal S_3(H+sg)\right|_{s=0},\qquad
+ D_g=\frac{8k^2-\ell(\ell-1)(\ell+2)}{\ell}\,(g,g).
+\]
+Then (5) gives $Z(H)=-\sum_g (b_g/D_g)g$ and
+\[
+ \mathcal F(A,B)=\mathcal S_4(H)-\tfrac12\sum_g b_g^2/D_g.              \tag{8}
+\]
+Every integral is of a polynomial in $Z$, $\cos(2\varphi)$ and $\cos\tau$ after pairing sine factors. The exact program uses the uniform law of $Z$ on $[-1,1]$ and the cosine moments $2^{-2j}\binom{2j}{j}$. Apparent divisions by $1-Z^2$ in gradient products cancel for these even azimuthal numbers.
+\page{8 \quad Three allowed leading mixtures}
+On computing (8) we get
+\[
+ \mathcal F(1,r)=\frac{34409}{165375}
+    +\frac{4r}{231}+\frac{136832 r^2}{175350175}
+    +\frac{26905314916 r^4}{6081144069}.
+\]
+The linear coefficient in $r$ is small but nonzero. In particular $r=0$ cannot solve (7). Eliminating the frequency from (7) gives
+\[
+ \begin{aligned}
+ 0={}&10084154593020 r^3-177695768250 r^2\\
+     &-2845995777406 r+9871987125,\\
+ d_2={}&-\frac{137636}{11025}-\frac{60}{77}r-\frac{820992}{35070035}r^2 .
+ \end{aligned}                                                         \tag{9}
+\]
+Here $\partial_A\mathcal F(1,r)=4\mathcal F(1,r)-r\partial_B\mathcal F(1,r)$. The cubic changes sign on each of the three disjoint intervals below. This establishes simplicity and exhaustion. The derivative of $d_2$ has fixed sign on each interval, so testing endpoints also encloses the shifts.
+\begin{center}
+\begin{tabular}{ccrr}
+\toprule
+Interval for $r$ & Interval for $d_2$ & $r$ (approx.) & $d_2$ (approx.)\\
+\midrule
+$(-0.525,-0.524)$ & $(-12.1,-12.0)$ & $-0.524265$ & $-12.081907$\\
+$(0.003,0.004)$ & $(-12.5,-12.4)$ & $0.003468$ & $-12.486694$\\
+$(0.538,0.539)$ & $(-13.0,-12.9)$ & $0.538418$ & $-12.910324$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subt{Scope of this restriction}
+This result classifies candidate ratios only with the specified symmetries and leading combination. The second component can be observed because the fourth degree has natural frequency $\sqrt{72}=3\sqrt8$. Its coefficient must be adjusted even for the branch with a small fourth harmonic in space. Other symmetry classes and leading pure fourth-degree oscillations are outside this test.
+\page{9 \quad What the three profiles look like}
+\begin{center}
+\includegraphics[width=\linewidth]{profiles.png}
+\end{center}
+
+Each column shows $H=E_2\cos\tau+r E_4\cos(3\tau)$ with the ratio from one row of the preceding table, viewed along the positive $X$ direction. Horizontal position represents $Y$, and vertical position represents $Z$. Color gives the leading displacement divided by amplitude on the original sphere. The dark interior lines show the zeros. Orange indicates expansion and blue contraction. All panels use the same color scale.
+
+The middle column is the unresolved case asked about on the first page. Even though its fourth-degree contribution is hard to see in the shape, removing it would violate the second solvability equation. In that column the quadrupole controls the sign away from its nodal lines at the two phases shown.
+
+These plots depict leading profiles only. A repeated animation of a leading profile would be periodic by construction and would give no evidence for exact recurrence of the nonlinear drop.
+\page{10 \quad Exact branches at finite angular cutoff}
+Let $8\le L\le256$ be an integer. Restrict the shape to angular degrees through $L$ within our symmetry class. Solve the full Neumann problem in that domain and impose the pressure equation projected onto those angular degrees. There is no cutoff on temporal frequencies. Denote the angular projection by $\PR_L$ on functions with zero spherical mean.
+
+There are exactly two kernel vectors $e,f$ up to linear combinations. This follows by checking $8k^2=\ell(\ell-1)(\ell+2)$ for even $2\le\ell\le256$ using the integer square root for each degree and then applying Section 3's symmetry condition. At $\ell=4$ only the azimuthal number two is allowed for $k=3$.
+
+\subt{Solving the complementary equations}
+For fixed $L$, $\PR_L\G$ is an analytic map of periodic $H^2$ paths to $L^2$ paths near zero in this symmetry space. Indeed the kinetic energy from the exact Neumann solver is a positive quadratic form in phase velocities with analytic dependence on the finite shape coordinates by Section 3. The area is analytic in those coordinates as well. The action gradient contains at most second time derivatives and products of first derivatives, so the claim follows by one-dimensional Sobolev embedding and multiplication. Projection in the angular variables is sufficient by the invariances of Section 1.
+
+On the complement of $e,f$, the inverse of (2) maps $L^2$ to $H^2$ boundedly in time for fixed $L$, since the finitely many degree families grow quadratically in $k$ at high temporal frequency. The analytic implicit function theorem gives a unique small complementary shape
+\[
+ h=\varepsilon(e+rf)+N_L(\varepsilon,r,\eta),
+ \qquad d=\varepsilon^2\eta,\qquad
+ (I-\Pi)\PR_L\G(h,d)=0
+\]
+locally near each root pair $(r,\eta)=(r,d_2)$ at $\varepsilon=0$. Here $N_L\perp e,f$. We have $N_L=\varepsilon^2Z(e+rf)+O(\varepsilon^3)$ because every term of (5) has angular degree at most eight.
+\page{11 \quad Finite branches and the full residual}
+The two remaining equations obtained by testing with $e,f$ are analytic and have no terms below order three in $\varepsilon$. Dividing by $\varepsilon^3$ gives analytic equations extending to zero with values (7) there, with $\eta$ in place of $d_2$. Their derivative in $(\eta,r)$ is invertible. Indeed the first equation solves for $\eta$ with coefficient $\m_2>0$, and the second after elimination is a nonzero multiple of the cubic with simple roots.
+
+Thus each pair continues to an analytic branch $r(\varepsilon),\eta(\varepsilon)$ of exact solutions of the projected problem for small $\varepsilon$. The path is smooth in phase since its projected equations are ordinary Euler--Lagrange equations with a positive definite mass matrix. The same reasoning in $H^{s+2}\to H^s$ for fixed $s\ge0$ gives expansions of the same branches in higher norms by local uniqueness.
+
+\subt{A controlled approximation to the full problem}
+For $L=256$, evaluate the full unprojected $\G$ along any one of these branches. We claim
+\[
+ \|\G(h(\varepsilon),\varepsilon^2\eta(\varepsilon))\|_{C^k}
+      =O_k(\varepsilon^{65})\qquad\text{for every fixed }k .
+\]
+At order $j$ the shape has angular degree at most $4j$. Indeed this holds at order one. Products of angular harmonics have degree at most the sum, as does a contraction of gradients by the identity in Section 7. The same bound propagates through the Neumann solve. At each order cancel the known flux error using solid harmonics as in Section 6, with the linear contribution of the new shape treated separately. Gradient products and powers of $R$ in the pressure then obey the same bound. For curvature one may vary the local area density in Section 7. Its divergence term has the form $\operatorname{div}_S(a\grad h)$ with $a$ a smooth scalar function of $h$ and $|\grad h|^2$, so the same degree rule applies.
+
+Consequently, assuming the bound at lower orders, the known forcing at order $j$ has degree at most $4j$. The linear inverse preserves degree and additions in the two kernel directions have degree at most four. This proves the induction. For $j\le64$ every coefficient of the full residual is therefore within the projected space and vanishes. Taylor expansion in the higher smoothness levels gives the claim. In (1) the Neumann equations hold exactly and the mean pressure is absorbed in $b$.
+\page{12 \quad A second calculation from boundary equations}
+A separate exact calculation uses (1) directly, without the reduced action or its energy matrix. Write $u=\cos\tau$ and take the shape $\varepsilon H+\varepsilon^2 h_2$ with zero third coefficient. Write the potential as
+\[
+ U=-\sin\tau\sum_{\ell\ge2}\rho^\ell v_\ell(u,\xi)
+\]
+where $v_\ell$ has degree $\ell$ and starts at first order in $\varepsilon$. The Neumann equation divided by $-\sin\tau$ and the Bernoulli expression at $d=0$ become
+\[
+ \begin{aligned}
+ h_u&=\sum_\ell\big(\ell R^{\ell+1}v_\ell-R^\ell\grad R\cdot\grad v_\ell\big),\\
+ B&=8\sum_\ell R^\ell\big((1-u^2)\partial_u v_\ell-u v_\ell\big)+\HH\\
+  &\quad +4(1-u^2)\sum_{i,j}R^{i+j-2}
+     (ijv_i v_j+\grad v_i\cdot\grad v_j).
+ \end{aligned}
+\]
+The first expression is a polynomial identity at each order, extending through the turning points. The nonlinear quadratic and cubic curvature contributions follow by varying the area terms of Section 7:
+\[
+ \begin{aligned}
+ \HH_2(h)&=4h^2+2|\grad h|^2+4h\Del h,\\
+ \HH_3(h)&=-\tfrac{28}3h^3-14h|\grad h|^2-14h^2\Del h
+       +\tfrac12\operatorname{div}_S(|\grad h|^2\grad h).
+ \end{aligned}
+\]
+
+\subt{Different coordinates and projections}
+Use polynomials in $X^2,Z^2,u$, eliminating $Y^2=1-X^2-Z^2$. Spectral projectors are polynomials in $\Del$ and $(1-u^2)\partial_u^2-u\partial_u$ over the finite degrees involved. Solve the nonconstant second-order pressure equation with $h_2$ in the quadratic frequency and degree set of Section 7, checking the full second-order flux and pressure. At third order only the potential components of degrees two and four enter the two tests against $e,f$. The spherical average of $X^{2i}Z^{2j}$ is
+$(2i-1)!!(2j-1)!!/(2i+2j+1)!!$.
+
+For $r=-1,0,1,2$ the projections of minus the cubic pressure agree exactly with the two derivatives of $\mathcal F$ at $(1,r)$. Four values suffice for cubic polynomials. This also checks the conventions of sign and normalization.
+\page{13 \quad Scope and sources}
+\subt{What remains unresolved}
+Our estimates avoid assuming a smooth dependence of the exact motions on amplitude. They use smooth convergence of normalized shapes and divisors at the unperturbed frequency. The existence problem requires controlling all angular degrees at the perturbed frequencies. No uniform neighborhood for the finite projected branches has been proved. A high-order residual or a long trajectory returning close to the initial state cannot alone establish exact periodicity.
+
+A positive answer must realize the central ratio of (9) in exact solutions to (1). A negative answer must also exclude sequences, even if the amplitudes form a sparse set. The projection result does not exclude leading components outside the stated class, including a leading pure fourth-degree profile.
+
+\subt{Related work}
+[1] C. Shao, \emph{Longtime dynamics of irrotational spherical water drops: Initial notes}, \href{https://arxiv.org/abs/2301.00115v2}{arXiv:2301.00115v2} (2023), Conjectures 2.1 and 2.2. The first conjecture motivates a general search for periodic solutions. The second concerns a simple spectral setting. Here the two modes are already resonant at linear order, and a sequence with a specific leading shape is requested.
+
+[2] R. Natarajan and R. A. Brown, \emph{Third-order resonance effects and the nonlinear stability of drop oscillations}, \href{https://doi.org/10.1017/S0022112087002544}{J. Fluid Mech. 183, 95--121 (1987)}. Their abstract describes three-dimensional amplitude equations and the cubic coupling of two- and four-lobed modes. We take neither the identification of this resonance nor the variational approach to be new.
+
+[3] P. Baldi, V. Julin and D. A. La Manna, \emph{Liquid drop with capillarity and rotating traveling waves}, \href{https://arxiv.org/abs/2408.02333v2}{arXiv:2408.02333v2} (2026 version), Proposition 3.2 and Theorem 6.13. See the boundary Hamiltonian formulation and the existence of rotating profiles. In their radial displacement coordinate the prefactor $(1+h)^2$ in the symplectic form corresponds to using the volume coordinate here.
+
+The specific standing-wave question, necessary test and finite-cutoff proof are offered for review. We did not find a construction or exclusion of these standing waves in the work checked.
+\end{document}
